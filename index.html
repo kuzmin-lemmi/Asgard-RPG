@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наследие Асгарда · Lua</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="32" height="40" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 1 31 20 16 39 1 20Z M16 9 23 20 16 31 9 20Z M16 1V9 M16 31V39 M1 20H9 M23 20H31"/><path fill="currentColor" d="M16 16 19 20 16 24 13 20Z"/></svg>ASGARD OS <small>v.1.0</small><span class="online">Система активна</span></div>
+ <h1>Наследие Асгарда</h1>
+ <div class="sub">Lua &nbsp; / &nbsp; Часть 1 &nbsp; · &nbsp; Учебный комплекс</div>
+</header>
+<nav>
+ <a href="#terminal"><span>01</span> Терминал</a>
+ <a href="#avatar"><span>02</span> Аватар</a>
+ <a href="#arena"><span>03</span> Арена</a>
+</nav>
+<section id="terminal">
+ <div class="row heading"><h2>Терминал Lua</h2><select id="example" aria-label="Пример кода"><option>Пробуждение</option><option>Ввод имени</option><option>Боевой цикл</option></select></div>
+ <div class="grid">
+  <article><div class="bar">main.lua <button id="reset">↺ Сбросить</button></div>
+  <div class="editor"><pre id="numbers"></pre><pre id="paint" aria-hidden="true"></pre><textarea id="code" aria-label="Код Lua" wrap="off" spellcheck="false"></textarea></div>
+  <div class="row controls"><button class="primary" id="run">▶ Запустить</button><small>Ctrl + Enter</small></div></article>
+  <article><div class="bar">Вывод <button id="clear">Очистить</button></div>
+  <pre id="out" aria-live="polite"></pre>
+  <div class="stdin"><label for="input">Ввод для io.read() · по значению на строку</label><textarea rows="2" id="input" placeholder="Введите данные перед запуском"></textarea></div></article>
+ </div>
+</section>
+<section id="avatar" hidden>
+ <div class="row heading"><h2>Создание аватара</h2><button id="base">↺ Сбросить</button></div>
+ <div class="avatar grid">
+  <article class="portrait"><div id="badge"></div></article>
+  <article class="stats">
+   <label for="name">Имя Наследника</label><input id="name" maxlength="24">
+   <div id="traits"></div>
+   <div id="balance" role="status"></div>
+   <pre id="dossier"></pre>
+   <button id="save" class="primary">Создать и выйти на арену →</button>
+  </article>
+ </div>
+</section>
+<section id="arena" hidden>
+ <div class="row heading"><h2>Арена</h2><label><input id="dev" type="checkbox" checked> Режим разработчика</label></div>
+ <div id="field" class="grid">
+  <article>
+   <div class="battle">
+    <div><b id="hero"></b><meter id="hp" max="100"></meter><span id="life"></span></div>
+    <div><b>Ржавый Дрон-Санитар</b><meter id="bot" max="30"></meter><span id="enemy"></span></div>
+    <strong id="hit"></strong>
+    <div id="ap"></div>
+   </div>
+   <div class="controls row"><button id="attack" class="primary">Атака · 2 ОД</button><button id="pass">Завершить ход</button></div>
+  </article>
+  <article id="debug"><div class="bar">Трассировка Lua <button id="step" disabled>Шаг →</button></div><pre id="trace"></pre></article>
+ </div>
+ <div class="row"><h3>Журнал боя</h3><button id="restart">↺ Новый бой</button></div>
+ <div id="log" aria-live="polite"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>
