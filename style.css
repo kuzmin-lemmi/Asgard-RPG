@@ -61,7 +61,7 @@ label{font-size:14px}
 #dossier{background:#061112;margin-bottom:16px}
 #save{width:100%}
 .battle{position:relative;display:grid;grid-template-columns:1fr 1fr}
-.battle:before{content:"";grid-column:1/-1;grid-row:2;aspect-ratio:1536/662;background:url(duel.webp) center/contain no-repeat}
+.battle:before{content:"";grid-column:1/-1;grid-row:2;aspect-ratio:3/2;background:url(arena-3-4.png) center/contain no-repeat}
 .embedded main{padding:0 6px}
 .embedded header{display:none}
 .embedded .heading{margin:12px 0}
