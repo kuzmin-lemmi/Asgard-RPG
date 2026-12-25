@@ -60,19 +60,21 @@ label{font-size:14px}
 #balance{margin:16px 0}
 #dossier{background:#061112;margin-bottom:16px}
 #save{width:100%}
-.battle{height:305px;position:relative;isolation:isolate;display:flex;justify-content:space-between;padding:15px}
-.battle:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#041011cb,transparent 36%,transparent 78%,#041011),url(battle.webp) center 20%/cover;transform:scaleX(-1)}
+.battle{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.battle:before{content:"";grid-column:1/-1;grid-row:2;aspect-ratio:1536/662;background:url(duel.webp) center/contain no-repeat}
 .embedded main{padding:0 6px}
 .embedded header{display:none}
 .embedded .heading{margin:12px 0}
 .embedded .avatar{grid-template-columns: minmax(100px,.65fr) 1fr}
 @media(max-width:550px){.embedded .avatar{grid-template-columns:1fr}}
-.battle>div{width:45%;font-size:14px;text-shadow:0 1px 3px black;overflow-wrap:anywhere}
+.battle>div{padding:12px 14px;font-size:14px;overflow-wrap:anywhere}
+.battle b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battle>div:not(#ap){min-width:0}
 .battle>div:nth-child(2){text-align:right}
 meter{display:block;width:100%;height:18px}
 meter::-webkit-meter-optimum-value{background:var(--aqua)}
 #bot::-webkit-meter-optimum-value{background:#f39467}
-#ap{position:absolute;bottom:16px;width:90%;font-size:16px;white-space:pre}
+#ap{grid-column:1/-1;font-size:16px;white-space:pre}
 #hit{position:absolute;top:45%;font-size:32px;color:#ffd595;opacity:0}
 .solo{grid-template-columns:1fr}
 #arena>.row:not(.heading){margin:16px 0 10px}
@@ -95,7 +97,7 @@ input[type=checkbox]{accent-color:var(--aqua)}
  .brand,.online,.sub{font-size:11px}
  .brand{gap:6px}
  pre,textarea{font-size:13px}
- .battle{height:250px}
+ .battle>div{font-size:12px;padding:10px 7px}
  .row{flex-wrap:wrap;gap:6px}
  .controls{padding:10px}
  button,select,.primary{padding:10px;font-size:13px}
