@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наследие Асгарда · Игровая демонстрация</title>
+<link rel="stylesheet" href="game.css">
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 40" width="32" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 1 31 20 16 39 1 20Z M16 9 23 20 16 31 9 20Z M16 1V9 M16 31V39 M1 20H9 M23 20H31"/><path fill="currentColor" d="M16 16 19 20 16 24 13 20Z"/></svg>Наследие Асгарда</div>
+    <div class="switch" aria-label="Представление" role="group">
+      <button id="graphic" aria-pressed="true">Игра</button>
+      <button id="console" aria-pressed="false">Терминал Lua</button>
+    </div>
+  </header>
+  <div class="panel">
+    <div id="game">
+      <section id="avatar">
+        <div class="portrait">
+          <div class="tag">Наследник</div>
+          <div class="vitals"><span>Здоровье <b>100</b></span><span>Очки действий <b>4</b></span></div>
+        </div>
+        <div class="build">
+          <div class="caption" id="protocol">Протокол 01</div>
+          <h1 id="heading">Создание аватара</h1>
+          <label for="heroName">Имя героя</label>
+          <input id="heroName" maxlength="24" autocomplete="off" value="Наследник">
+          <div class="row reserve"><span>Свободные очки</span><strong id="points"></strong></div>
+          <div id="stats"></div>
+          <div id="hint"></div>
+        </div>
+      </section>
+      <section id="arena" hidden>
+        <div class="health">
+          <div><div class="row"><strong id="heroLabel"></strong><span id="hp"></span></div><div class="track"><div id="heroBar"></div></div></div>
+          <div><div class="row"><strong>Ржавый Дрон-Санитар</strong><span id="botHp"></span></div><div class="track"><div id="botBar"></div></div></div>
+        </div>
+        <div class="scene">
+          <canvas width="384" height="144" aria-label="Наследник и Ржавый Дрон-Санитар на заснеженном перевале"></canvas>
+          <div id="turn"></div>
+          <div id="outcome" hidden></div>
+        </div>
+        <div class="row tools">
+          <div class="energy"><span id="crystals"></span> <b id="ap"></b></div>
+          <div class="actions" id="moves">
+            <button id="attack" class="primary">Атака · 2 ОД</button>
+            <button id="end">Завершить ход</button>
+          </div>
+        </div>
+        <div class="journal">
+          <div class="caption">Журнал боя</div>
+          <div id="events" role="log"></div>
+        </div>
+      </section>
+    </div>
+    <section id="terminal" hidden>
+      <div class="row cliHeader"><span>›_ &nbsp; main.lua</span><span>Консоль</span></div>
+      <pre id="output" aria-live="polite"></pre>
+      <form id="command">
+        <label id="prompt" for="answer"></label>
+        <div class="row"><input id="answer" autocomplete="off" spellcheck="false"><button class="primary">Ввод ↵</button></div>
+        <div id="error" role="alert"></div>
+      </form>
+    </section>
+    <footer id="footer">
+      <button id="back"></button>
+      <button id="next" class="primary"></button>
+    </footer>
+  </div>
+  <p class="note">В курсе ты создашь текстовую игру на Lua. Переключись на «Терминал Lua», чтобы увидеть свой ход в консоли.</p>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
