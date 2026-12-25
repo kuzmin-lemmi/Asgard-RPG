@@ -103,3 +103,16 @@ input[type=checkbox]{accent-color:var(--aqua)}
  button,select,.primary{padding:10px;font-size:13px}
 }
 @media(max-height:720px){header{padding:12px 18px}h1{font-size:28px;margin:6px 0}.sub{display:none}main{padding-top:0}}
+.lesson header,.lesson nav,.lesson #example,.lesson:not([data-lesson="2.2"]) .stdin,
+.lesson #badge,.lesson #terminal .heading{display:none}
+.lesson main{padding:6px}
+.lesson #terminal .grid{grid-template-columns:1fr;gap:8px}
+.lesson .editor{height:146px}
+.lesson #out{height:105px;padding:10px 14px}
+.lesson .controls{padding:8px 12px}
+.lesson .bar{padding:5px 12px}
+.lesson #code,.lesson #paint,.lesson #numbers{font-size:clamp(12px,3.8vw,15px)}
+.lesson #out{font-size:14px}
+.lesson #terminal article{border-color:#38605c}
+.lesson #terminal .primary{padding:9px 16px}
+@media(max-width:480px){.lesson .controls small{display:none}}

@@ -1,4 +1,42 @@
 const $ = id => document.getElementById(id)
+const lesson = new URLSearchParams(location.search).get('lesson')
+const lessons = {
+  '1.5': `-- Пробуждение Асгарда
+print("Система активна")
+-- print("Дверь открыта")`,
+  '2.1': `local name = "Наследник"
+local health = 100
+print("Имя:", name)
+print("Здоровье:", health)`,
+  '2.2': `io.write("Имя: ")
+local name = io.read()
+print(name)`,
+  '2.3': 'avatar',
+  '2.4': `local name = "Наследник"
+print("Привет, " .. name .. "!")`,
+  '3.1': `local player = {name = "Наследник", health = 100}
+print(player.name, player.health)`,
+  '3.2': `local health = 10
+if health <= 0 then
+    print("Поражение")
+else
+    print("Бой продолжается")
+end`,
+  '3.3': `local health = 30
+while health > 0 do
+    health = health - 10
+    print(health)
+end`,
+  '3.6': 'arena'
+}
+const preset=Object.hasOwn(lessons,lesson)?lessons[lesson]:null
+const fixedPage=preset && (['avatar','arena'].includes(preset)?preset:'terminal')
+if(fixedPage){
+  document.body.classList.add('lesson')
+  document.body.dataset.lesson=lesson
+  document.title=`Асгард · Урок ${lesson}`
+  $('save').textContent='Сохранить аватара'
+}
 if(window.self!==window.top)document.body.classList.add('embedded')
 const examples = [
 `-- Протокол пробуждения
@@ -59,8 +97,8 @@ function run(){
 }
 function loadExample(){
   const i=$('example').selectedIndex
-  code.value=examples[i]
-  $('input').value=i===1?'Каэлан':''
+  code.value=fixedPage==='terminal'?preset:examples[i]
+  $('input').value=i===1||lesson==='2.2'?'Каэлан':''
   paint()
   finish({text:'> Терминал готов. Запусти программу.'})
 }
@@ -94,6 +132,7 @@ for(const [k,label] of Object.entries(labels)){
   $('traits').append(line)
 }
 function render(){
+  if(fixedPage==='avatar')$('save').textContent='Сохранить аватара'
   const left=balance(draft)
   for(const k in labels){
     $(k).textContent=draft[k]
@@ -115,7 +154,15 @@ $('base').onclick=()=>{draft={...initial};$('name').value=draft.name;render()}
 $('save').onclick=()=>{
   player={...draft}
   resetFight()
-  try{localStorage.asgardPart1=JSON.stringify(player)}catch{log('Аватар сохранён только до перезагрузки страницы.')}
+  try{
+    localStorage.asgardPart1=JSON.stringify(player)
+    if(fixedPage==='avatar')$('save').textContent='Аватар сохранён ✓'
+  }catch{
+    const message='Сохранено только до перезагрузки страницы.'
+    log(message)
+    if(fixedPage==='avatar')$('save').textContent=message
+  }
+  if(fixedPage)return
   location.hash='arena'
 }
 render()
@@ -190,10 +237,10 @@ $('dev').onchange=()=>{
 resetFight()
 let started=false
 function navigate(){
-  const page=['avatar','arena'].includes(location.hash.slice(1))?location.hash.slice(1):'terminal'
+  const page=fixedPage||(['avatar','arena'].includes(location.hash.slice(1))?location.hash.slice(1):'terminal')
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==page)
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page))
-  if(page==='terminal'&&!started){started=true;run()}
+  if(page==='terminal'&&!started){started=true;if(!fixedPage)run()}
   window.scrollTo(0,0)
 }
 window.onhashchange=navigate
